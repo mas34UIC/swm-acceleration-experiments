@@ -16,6 +16,13 @@ from sklearn import preprocessing
 from torchvision.transforms import v2 as transforms
 import stable_worldmodel as swm
 
+import warnings
+warnings.filterwarnings(
+    "ignore",
+    message="lancedb fork support is experimental",
+    category=RuntimeWarning,
+)
+
 
 def img_transform(cfg, dtype=torch.float32):
     transform = transforms.Compose(
@@ -107,10 +114,21 @@ def run(cfg: DictConfig):
 
     if policy != 'random':
         model = swm.wm.utils.load_pretrained(cfg.policy)
+        model.configure_activation_quantization(
+            experiment_a=True,
+            experiment_b=True,
+            experiment_c=True,
+            bits=8,
+            scale_mode="fixed",
+        )
+        model.load_activation_calibration(
+        "lewm_w8_ABC_calibration.pt"
+    )
         if cfg.get('bf16', False):
             model = model.to(torch.bfloat16)
         model = model.to('cuda')
         model = model.eval()
+        #model.begin_activation_calibration()
         model.requires_grad_(False)
         model.interpolate_pos_encoding = True
         if cfg.get('compile', False):
@@ -128,7 +146,7 @@ def run(cfg: DictConfig):
         cost = swm.planning.ShootingCostEvaluator(model, objective)
         solver = hydra.utils.instantiate(cfg.solver, cost=cost)
         policy = swm.policy.WorldModelPolicy(
-            solver=solver, config=config, process=process, transform=transform
+            solver=solver, config=config, process=process, transform=transform, history_keys=tuple(cfg.get('history_keys', ['pixels']))
         )
 
     else:
@@ -182,6 +200,8 @@ def run(cfg: DictConfig):
 
     world.set_policy(policy)
 
+    #if cfg.get('output.save_video', True):
+
     results_path.mkdir(parents=True, exist_ok=True)
     print(
         f'[eval] saving videos to {results_path.resolve()} '
@@ -212,7 +232,7 @@ def run(cfg: DictConfig):
                 callables=OmegaConf.to_container(
                     cfg.eval.get('callables'), resolve=True
                 ),
-                video=results_path,
+                video=results_path
             )
         print('Warmup done.')
 
@@ -230,6 +250,21 @@ def run(cfg: DictConfig):
             video=results_path,
         )
     end_time = time.time()
+
+#     stats = model.end_activation_calibration()
+
+#     for name, stat in stats.items():
+#         print(
+#             name,
+#             "scale =", stat["scale"],
+#             "max =", stat["observed_max_abs"],
+#             "mean_call_max =", stat["mean_call_max_abs"],
+#             "calls =", stat["num_observations"],
+#         )
+
+#     model.save_activation_calibration(
+#     "lewm_w8_ABC_calibration.pt"
+# )
 
     print(metrics)
     print(f'[eval] videos saved to {results_path.resolve()}')

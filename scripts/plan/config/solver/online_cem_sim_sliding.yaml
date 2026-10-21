@@ -1,0 +1,21 @@
+_target_: stable_worldmodel.planning.solver.VirtualOnlineCEMSolver
+cost: ???
+batch_size: 1
+total_evals: 9000
+window_size: 300
+elite_fraction: 0.1
+alpha: 0.5
+threshold_mode: sliding
+var_scale: 1.0
+min_std: 0.01
+force_mean_every: 300
+virtual_latency: 64
+virtual_ii: 1
+max_in_flight: 64
+admission_group_size: 1       # Strict event-level admission. Can be 8/16 for practical microbatch studies.
+max_gpu_eval_batch: 64       # Pure scoring optimization; may be limited by causality.
+record_trace: false
+trace_every: 300
+metrics_jsonl: null    # Override with a unique path to log each planning solve
+device: cuda
+seed: ${seed}

@@ -1,0 +1,18 @@
+_target_: stable_worldmodel.planning.solver.OnlineCEMSolver
+cost: ???
+batch_size: 1
+total_evals: 9000
+eval_batch_size: 32  
+window_size: 300  # sets eta = alpha/ceil(elite_fraction*window_size)
+elite_fraction: 0.1
+alpha: 0.5
+threshold_mode: memoryless
+var_scale: 1.0
+min_std: 0.01
+force_mean_every: 300
+delta_init_scale: 0.05
+delta_beta: 0.01
+delta_min: 1.0e-6
+# delta_kappa omitted: Gaussian-score quantile spacing approximation
+device: cuda
+seed: ${seed}

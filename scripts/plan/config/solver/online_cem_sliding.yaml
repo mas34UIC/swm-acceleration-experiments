@@ -1,0 +1,14 @@
+_target_: stable_worldmodel.planning.solver.OnlineCEMSolver
+cost: ???
+batch_size: 1
+total_evals: 9000
+eval_batch_size: 100  # strict sequential online CEM; 8/16 for faster microbatch approximations
+window_size: 300
+elite_fraction: 0.1
+alpha: 0.5
+threshold_mode: sliding
+var_scale: 1.0
+min_std: 0.01
+force_mean_every: 300  # matches one mean candidate per 300 evaluations
+device: cuda
+seed: ${seed}
