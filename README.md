@@ -19,6 +19,6 @@ Furthermore, ask questions when you are confused by how something has been imple
 For example, the quantization code is not documented and confusing.
 I will write some documentation for everything as you guys need it.
 
-Pretrained models and dataset can be found here: https://huggingface.co/mas34.
+Pretrained models and dataset used can be found here: https://huggingface.co/mas34.
 
 Refer to the origional SWM repo for its readme: https://github.com/galilai-group/stable-worldmodel.
