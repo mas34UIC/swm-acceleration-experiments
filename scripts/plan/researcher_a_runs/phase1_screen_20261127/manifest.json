@@ -1,0 +1,698 @@
+{
+  "experiment_id": "phase1_screen_20261127",
+  "created_at_utc": "2026-11-28T04:24:16.671537+00:00",
+  "source": {
+    "git_head": "5c337f8007cd9db5caddbf675483fd5ea04f5de7",
+    "worktree_status": [
+      " M .gitignore",
+      " M scripts/plan/eval_seeds.sh",
+      " M scripts/plan/eval_wm.py",
+      " M stable_worldmodel/planning/solver/gd.py",
+      " M stable_worldmodel/planning/solver/lagrangian.py",
+      " M stable_worldmodel/planning/solver/online_cem_state.py",
+      " M stable_worldmodel/planning/solver/pgd.py",
+      " M stable_worldmodel/planning/solver/virtual_online_cem.py",
+      " M stable_worldmodel/spaces.py",
+      " M stable_worldmodel/wm/utils.py",
+      " M tests/wm/test_utils.py",
+      "?? a3_print.py",
+      "?? scripts/plan/a2/a2_list_memless.json",
+      "?? scripts/plan/a2_list.json",
+      "?? scripts/plan/a2_list_memless.json",
+      "?? scripts/plan/a2_print.py",
+      "?? scripts/plan/a3_list.json",
+      "?? scripts/plan/a3_print.py",
+      "?? scripts/plan/env1test_plots.zip",
+      "?? scripts/plan/env1test_plots/pusht_memless/run1/plots.png",
+      "?? scripts/plan/env1test_plots/pusht_memless/run2/plots.png",
+      "?? scripts/plan/env1test_plots/pusht_window/run1/plots.png",
+      "?? scripts/plan/env1test_plots/pusht_window/run2/plots.png",
+      "?? scripts/plan/env1test_plots/repro_quantized_memless/run1/plots.png",
+      "?? scripts/plan/env1test_plots/repro_quantized_memless/run2/plots.png",
+      "?? scripts/plan/env1test_plots/repro_quantized_sliding/run1/plots.png",
+      "?? scripts/plan/env1test_plots/repro_quantized_sliding/run2/plots.png",
+      "?? scripts/plan/env1tests/pusht_memless/run1/a3_list.json",
+      "?? scripts/plan/env1tests/pusht_memless/run1/plots.png",
+      "?? scripts/plan/env1tests/pusht_memless/run2/a3_list.json",
+      "?? scripts/plan/env1tests/pusht_memless/run2/plots.png",
+      "?? scripts/plan/env1tests/pusht_window/run1/a3_list.json",
+      "?? scripts/plan/env1tests/pusht_window/run1/plots.png",
+      "?? scripts/plan/env1tests/pusht_window/run2/a3_list.json",
+      "?? scripts/plan/env1tests/pusht_window/run2/plots.png",
+      "?? scripts/plan/env1tests/repro_quantized_memless/run1/a3_list.json",
+      "?? scripts/plan/env1tests/repro_quantized_memless/run1/plots.png",
+      "?? scripts/plan/env1tests/repro_quantized_memless/run2/a3_list.json",
+      "?? scripts/plan/env1tests/repro_quantized_memless/run2/plots.png",
+      "?? scripts/plan/env1tests/repro_quantized_sliding/run1/a3_list.json",
+      "?? scripts/plan/env1tests/repro_quantized_sliding/run1/plots.png",
+      "?? scripts/plan/env1tests/repro_quantized_sliding/run2/a3_list.json",
+      "?? scripts/plan/env1tests/repro_quantized_sliding/run2/plots.png",
+      "?? scripts/plan/eval_results/smoke/mas34_lewm_relative/summary.txt",
+      "?? scripts/plan/eval_results/smoke/mas34_lewm_repro_quantized/summary.txt",
+      "?? scripts/plan/eval_results/smoke/quantized_lewm_relative_quantized-8b_weights-per_tensor-8b.pt/summary.txt",
+      "?? scripts/plan/eval_results/smoke/quentinll_lewm-pusht/summary.txt",
+      "?? scripts/plan/researcher_a_validation_report.md",
+      "?? scripts/plan/reset_a2.py",
+      "?? scripts/plan/run_researcher_a_screening.py",
+      "?? scripts/plan/run_researcher_a_tests.sh",
+      "?? scripts/plan/test",
+      "?? tests/planning/solver/test_online_cem_researcher_a.py"
+    ],
+    "source_sha256": {
+      "scripts/plan/eval_wm.py": "ee97e8d54de1d136e2239779626e420b0483e3ee821446e563964172ae8c203e",
+      "stable_worldmodel/planning/solver/cem.py": "c66625d42cf02f912fc4c99d5874c57aba686d899e510d91630df210ece2ee89",
+      "stable_worldmodel/planning/solver/online_cem.py": "595feff3f48bbd7032b75dfebd349d833a2e799a7b56db2f64a0df8ce290d132",
+      "stable_worldmodel/planning/solver/online_cem_state.py": "e847f2ae7a89c5a017fd0daf48f490276167e91a656ff37557bad5f93a1bed03",
+      "stable_worldmodel/planning/solver/virtual_online_cem.py": "1fc6316bf43ed9c1d1b5d82ed1a642662ebb1e1039e5304669dbafd2e88054d0",
+      "scripts/plan/config/pusht.yaml": "d1a2c3a43d89aa8d65ffecf2ec62415560f3a8a2da370cc9d44ae360716da4cf",
+      "scripts/plan/config/solver/cem.yaml": "c94e1f400cf4d9f75b8fca22f408f393dd96d25313999152719a0b318229da67",
+      "scripts/plan/config/solver/online_cem_sliding.yaml": "883e1cd880befa4b8fe2940abaacf4f2d2e26e946074c45ac50ee01de7617e8f",
+      "scripts/plan/config/solver/online_cem_sim_sliding.yaml": "f7510206dc2c05d0d3a42588e6e54af6e119de736517f4d50ed5b1a523ce5a11",
+      "scripts/plan/config/solver/online_cem_sim_memoryless.yaml": "ceccde70384c92bfba2799d54b2805848bfba1e047dbfd459067d5f5eaa2fb75"
+    }
+  },
+  "checkpoint": {
+    "source": "/home/nick/.stable_worldmodel/checkpoints/models--mas34--lewm_repro_quantized/weights-per_tensor-8b.pt",
+    "sha256": "a927c6361352970af34132686c095ccad3a5eca992324f22f3d73a750aaf7a93",
+    "config_sha256": "c4a21dab4e6ab5803e9ae159bc7345104e4fe083116580fa5719357aea0af5b8"
+  },
+  "dataset": {
+    "name": "pusht_expert_train.lance",
+    "path": "/home/nick/.stable_worldmodel/datasets/pusht_expert_train.lance",
+    "version_hint": "{\"version\":1}",
+    "manifest": "/home/nick/.stable_worldmodel/datasets/pusht_expert_train.lance/_versions/18446744073709551614.manifest",
+    "manifest_sha256": "a29c93e275d49fa3c4e654cec0912b042c83b7a54d16ad0e84b81a6ce67fb0d0"
+  },
+  "protocol": {
+    "environment_seed": 42,
+    "planner_seed": 7701,
+    "num_episodes": 5,
+    "total_evals_per_solve": 9000,
+    "precision": "float32 model inference; solver device cuda",
+    "paired_start_selection": "same dataset selection seed for every run",
+    "virtual_ii": 1,
+    "admission_group_size": 1,
+    "max_gpu_eval_batch": 64,
+    "staleness_values_L_equals_Bmax": [
+      1,
+      8,
+      16,
+      32,
+      64,
+      128,
+      300
+    ],
+    "online_baseline_eval_batch_size": 100,
+    "traces_enabled": true,
+    "limitations": [
+      "Five episodes and one planner seed are screening data, not a final statistical comparison.",
+      "The evaluator couples dataset start selection to the top-level seed; the solver seed is overridden independently.",
+      "The current virtual solver writes JSONL to a file named test in its working directory; this runner archives it as solver_metrics.jsonl."
+    ],
+    "strict_online_baseline_eval_batch_size": 1,
+    "determinism_repeat": "Repeat L=64 for both virtual variants with identical environment and planner seeds; compare episode outcomes exactly and solver JSONL within 1e-6 relative / 1e-7 absolute tolerance.",
+    "optimizers": {
+      "cem": {
+        "num_samples": 300,
+        "n_steps": 30,
+        "topk": 30,
+        "var_scale": 1.0
+      },
+      "online_cem": {
+        "window_size": 300,
+        "elite_fraction": 0.1,
+        "alpha": 0.5,
+        "var_scale": 1.0,
+        "min_std": 0.01,
+        "force_mean_every": 300
+      },
+      "memoryless_threshold": {
+        "delta_init_scale": 0.05,
+        "delta_beta": 0.01,
+        "delta_min": 1e-06,
+        "delta_kappa": "default Gaussian score-spacing approximation"
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "baseline_cem",
+      "solver": "cem",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "successes": 4,
+      "success_rate_percent": 80.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 40.63435138500063,
+      "solver_metrics_file": null
+    },
+    {
+      "run_id": "baseline_online_cem",
+      "solver": "online_cem_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 45.21651303698309,
+      "solver_metrics_file": null
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L001",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 598.3879849390069,
+      "solver_metrics_file": "online_cem_sim_sliding_L001/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L008",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 589.4409275540092,
+      "solver_metrics_file": "online_cem_sim_sliding_L008/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L016",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 584.6480465740024,
+      "solver_metrics_file": "online_cem_sim_sliding_L016/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L032",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 592.5029070219898,
+      "solver_metrics_file": "online_cem_sim_sliding_L032/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L064",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 592.103510395973,
+      "solver_metrics_file": "online_cem_sim_sliding_L064/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L128",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 587.3295778339962,
+      "solver_metrics_file": "online_cem_sim_sliding_L128/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_sliding_L300",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 576.494425154,
+      "solver_metrics_file": "online_cem_sim_sliding_L300/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L001",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 596.3144903110224,
+      "solver_metrics_file": "online_cem_sim_memoryless_L001/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L008",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 599.1475434949971,
+      "solver_metrics_file": "online_cem_sim_memoryless_L008/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L016",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 594.3842807209876,
+      "solver_metrics_file": "online_cem_sim_memoryless_L016/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L032",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 590.3083524250251,
+      "solver_metrics_file": "online_cem_sim_memoryless_L032/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L064",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 592.796873793006,
+      "solver_metrics_file": "online_cem_sim_memoryless_L064/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L128",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 587.4622094959777,
+      "solver_metrics_file": "online_cem_sim_memoryless_L128/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "online_cem_sim_memoryless_L300",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "successes": 4,
+      "success_rate_percent": 80.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 690.3382711829909,
+      "solver_metrics_file": "online_cem_sim_memoryless_L300/solver_metrics.jsonl"
+    },
+    {
+      "run_id": "baseline_online_cem_strict",
+      "solver": "online_cem_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 597.4909438859904,
+      "solver_metrics_file": null
+    },
+    {
+      "run_id": "repeat_sliding_L064",
+      "solver": "online_cem_sim_sliding",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 592.4533750150003,
+      "solver_metrics_file": "repeat_sliding_L064/solver_metrics.jsonl",
+      "run_role": "determinism_repeat",
+      "repeat_of": "online_cem_sim_sliding_L064"
+    },
+    {
+      "run_id": "repeat_memoryless_L064",
+      "solver": "online_cem_sim_memoryless",
+      "solver_seed": 7701,
+      "environment_seed": 42,
+      "dataset_rows": [
+        209214,
+        1015445,
+        1028381,
+        1529317,
+        1805169
+      ],
+      "episode_success": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "successes": 5,
+      "success_rate_percent": 100.0,
+      "num_episodes": 5,
+      "total_evals_per_solve": 9000,
+      "elapsed_seconds": 583.3280704010103,
+      "solver_metrics_file": "repeat_memoryless_L064/solver_metrics.jsonl",
+      "run_role": "determinism_repeat",
+      "repeat_of": "online_cem_sim_memoryless_L064"
+    }
+  ],
+  "status": "complete",
+  "paired_dataset_rows": [
+    209214,
+    1015445,
+    1028381,
+    1529317,
+    1805169
+  ],
+  "completed_at_utc": "2026-11-28T07:42:20.280960+00:00",
+  "paired_starts": [
+    {
+      "dataset_row": 209214,
+      "episode_idx": 1694,
+      "start_step": 63,
+      "goal_step": 88
+    },
+    {
+      "dataset_row": 1015445,
+      "episode_idx": 8235,
+      "start_step": 30,
+      "goal_step": 55
+    },
+    {
+      "dataset_row": 1028381,
+      "episode_idx": 8314,
+      "start_step": 8,
+      "goal_step": 33
+    },
+    {
+      "dataset_row": 1529317,
+      "episode_idx": 12221,
+      "start_step": 76,
+      "goal_step": 101
+    },
+    {
+      "dataset_row": 1805169,
+      "episode_idx": 14327,
+      "start_step": 63,
+      "goal_step": 88
+    }
+  ],
+  "determinism_checks": [
+    {
+      "baseline_run": "online_cem_sim_sliding_L064",
+      "repeat_run": "repeat_sliding_L064",
+      "same_dataset_rows": true,
+      "same_episode_outcomes": true,
+      "same_solver_metrics_with_tolerance": true
+    },
+    {
+      "baseline_run": "online_cem_sim_memoryless_L064",
+      "repeat_run": "repeat_memoryless_L064",
+      "same_dataset_rows": true,
+      "same_episode_outcomes": true,
+      "same_solver_metrics_with_tolerance": true
+    }
+  ],
+  "reproduction_runner": {
+    "path": "scripts/plan/run_researcher_a_screening.py",
+    "sha256": "2ce3babac662d612a790983ec85bf5a3ce5947c08bdd30117d158b61adfd21ea"
+  }
+}

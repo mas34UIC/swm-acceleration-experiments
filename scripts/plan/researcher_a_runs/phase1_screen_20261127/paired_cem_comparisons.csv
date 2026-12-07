@@ -1,0 +1,17 @@
+run_id,baseline,paired_starts,candidate_only_successes,baseline_only_successes,paired_success_rate_difference_pp,interpretation
+baseline_online_cem,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L001,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L008,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L016,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L032,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L064,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L128,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_sliding_L300,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L001,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L008,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L016,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L032,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L064,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L128,baseline_cem,5,1,0,20.0,screening only; five paired episodes
+online_cem_sim_memoryless_L300,baseline_cem,5,0,0,0.0,screening only; five paired episodes
+baseline_online_cem_strict,baseline_cem,5,1,0,20.0,screening only; five paired episodes

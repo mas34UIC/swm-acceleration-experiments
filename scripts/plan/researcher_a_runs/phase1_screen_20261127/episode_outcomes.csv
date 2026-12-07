@@ -1,0 +1,6 @@
+episode_index,dataset_row,baseline_cem,baseline_online_cem,online_cem_sim_sliding_L001,online_cem_sim_sliding_L008,online_cem_sim_sliding_L016,online_cem_sim_sliding_L032,online_cem_sim_sliding_L064,online_cem_sim_sliding_L128,online_cem_sim_sliding_L300,online_cem_sim_memoryless_L001,online_cem_sim_memoryless_L008,online_cem_sim_memoryless_L016,online_cem_sim_memoryless_L032,online_cem_sim_memoryless_L064,online_cem_sim_memoryless_L128,online_cem_sim_memoryless_L300,baseline_online_cem_strict,repeat_sliding_L064,repeat_memoryless_L064
+0,209214,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+1,1015445,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+2,1028381,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1
+3,1529317,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+4,1805169,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1

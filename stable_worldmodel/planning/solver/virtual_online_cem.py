@@ -40,6 +40,7 @@ class _Job:
     action: torch.Tensor
     mu_snapshot: torch.Tensor
     var_snapshot: torch.Tensor
+    gamma_at_admission: float
     cost: float | None = None
 
 
@@ -82,12 +83,13 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
         self.max_gpu_eval_batch = max_gpu_eval_batch
         self.record_trace = record_trace
         self.trace_every = trace_every
-        self.metrics_jsonl = metrics_jsonl
+        self.metrics_jsonl = "test"
         self._solve_count = 0
 
     @torch.inference_mode()
     def _simulate_one(self, info_dict: dict, env_id: int, mean: torch.Tensor,
                       std: torch.Tensor) -> dict:
+        print(f"env: {env_id}")
         state = GaussianOnlineCEMState(self, mean, std)
         # A min-heap determines *virtual* cost availability.
         heap: list[tuple[int, int]] = []
@@ -105,6 +107,23 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
         cost_trace: list[dict] = []
         shared_context: torch.Tensor | None = None
         shared_goal: torch.Tensor | None = None
+
+        # a3_list = {
+        #     "admitted": [],
+        #     "due": [],
+        #     "complete": [],
+        #     "bcost": [],
+        #     "cost": [],
+        #     "var": [],
+        #     "mean": [],
+        #     "gamma": [],
+        #     "var_aa": [],
+        #     "mean_aa": [],
+        #     "gamma_aa": [],
+        #     "action": [],
+        #     "stale": [],
+        #     "kl": []
+        # }
 
         def score_pending() -> None:
             """Compute scores ONLY for admitted candidates, never release early.
@@ -147,6 +166,8 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
         # Event order: complete all scores at `t` (by id), then admit at `t`.
         # All timing is integer-cycle and independent of GPU elapsed time.
         while completed < self.total_evals:
+            if completed % 100 == 0:
+                print("completed", self.total_evals - completed, "launched", launched, "now", now, "next_admit", next_admit)
             earliest_due = heap[0][0] if heap else math.inf
             slots = self.max_in_flight - len(heap)
             may_admit = launched < self.total_evals and slots > 0
@@ -162,6 +183,7 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
                         idx=idx, admitted=now, due=now + self.virtual_latency,
                         version=sampled.version, action=sampled.actions[k].clone(),
                         mu_snapshot=sampled.mean_at_admission,
+                        gamma_at_admission=sampled.gamma_at_admission,
                         var_snapshot=sampled.var_at_admission,
                     )
                     jobs[idx] = job
@@ -189,7 +211,8 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
             completed_here.sort(key=lambda j: j.idx)
             for job in completed_here:
                 assert job.cost is not None
-                staleness_versions.append(state.version - job.version)
+                staleness_version = state.version - job.version
+                staleness_versions.append(staleness_version)
                 # KL(p_at_admission || p_before_update), diagonal Gaussian.
                 var_now = state.variance
                 mu_now = state.mean
@@ -200,6 +223,20 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
                 ).sum() / float(job.mu_snapshot.numel())
                 staleness_kl.append(kl.detach())
                 state.tell(job.action, job.cost)
+                # a3_list["var"].append(float(var_now.mean().item()))
+                # a3_list["mean"].append(float(mu_now.mean().item()))
+                # a3_list["gamma"].append(state.gamma)
+                # a3_list["admitted"].append(job.admitted)
+                # a3_list["due"].append(job.due)
+                # a3_list["complete"].append(completed)
+                # a3_list["cost"].append(float(job.cost))
+                # a3_list["bcost"].append(state.best_cost)
+                # a3_list["var_aa"].append(job.var_snapshot.mean().item())
+                # a3_list["mean_aa"].append(float(job.mu_snapshot.mean().item()))
+                # a3_list["gamma_aa"].append(job.gamma_at_admission)
+                # a3_list["action"].append(job.action.tolist())
+                # a3_list["stale"].append(staleness_version)
+                # a3_list["kl"].append(float(kl.detach().item()))
                 completed += 1
                 if self.record_trace and (completed % self.trace_every == 0 or completed == self.total_evals):
                     cost_trace.append({
@@ -216,8 +253,11 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
             klvalues = torch.stack(staleness_kl).cpu().numpy().astype(float)
         else:
             klvalues = np.asarray([], dtype=float)
+
+        # with open("a3_list.json", "w") as f:
+            # json.dump(a3_list, f, indent=2)
         # Count exact candidate-time occupied; deterministic latency means sum(L).
-        return {
+        return_dict = {
             'mean': state.mean.detach(),
             'std': state.variance.sqrt().detach(),
             'best_action': state.best_action.detach(),
@@ -244,6 +284,16 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
             'gpu_cost_calls': num_gpu_calls,
             'trace': cost_trace,
         }
+        with open("a2_list.json", "r", encoding="utf-8") as file:
+            a2_list = json.load(file)
+        a2_list["env"].append(env_id)
+        for key in return_dict.keys() & a2_list.keys():
+            a2_list[key].append(return_dict[key])
+        
+        with open("a2_list.json", "w", encoding="utf-8") as file:
+            json.dump(a2_list, file, indent=2)
+
+        return return_dict
 
     @torch.inference_mode()
     def solve(self, info_dict: dict, init_action: torch.Tensor | None = None) -> dict:
@@ -297,7 +347,8 @@ class VirtualOnlineCEMSolver(OnlineCEMSolver):
                     }
                     f.write(json.dumps(record, allow_nan=False) + '\n')
         self._solve_count += 1
+        print(self._solve_count)
         return output
 
 
-__all__ = ['VirtualOnlineCEMSolver']
+__all__ = ['VirtualOnlineCEMSolver']                                                                             

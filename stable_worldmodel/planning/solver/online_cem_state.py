@@ -21,8 +21,7 @@ class SampledActions:
     version: int
     mean_at_admission: torch.Tensor # [H, A] float32, on solver device
     var_at_admission: torch.Tensor  # [H, A] float32, on solver device
-
-
+    gamma_at_admission: torch.Tensor
 class GaussianOnlineCEMState:
     def __init__(self, solver, initial_mean: torch.Tensor, initial_std: torch.Tensor):
         """`solver` is an OnlineCEMSolver with a configured PyTorch generator."""
@@ -64,6 +63,7 @@ class GaussianOnlineCEMState:
             actions=candidates.detach(), version=self.version,
             mean_at_admission=self.mean.detach().clone(),
             var_at_admission=self.variance.detach().clone(),
+            gamma_at_admission=self.gamma,
         )
         self.generated += n
         return snapshot
@@ -96,7 +96,7 @@ class GaussianOnlineCEMState:
             elite = cost <= self.gamma
 
         if elite:
-            # The parent solver uses exactly this moment recurrence.
+            # The solver uses exactly this moment recurrence.
             old_mean = self.mean
             error = action.to(torch.float32) - old_mean
             self.mean = old_mean + s.eta * error

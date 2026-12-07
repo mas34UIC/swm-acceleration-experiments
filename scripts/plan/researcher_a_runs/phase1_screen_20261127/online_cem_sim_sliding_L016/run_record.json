@@ -1,0 +1,26 @@
+{
+  "run_id": "online_cem_sim_sliding_L016",
+  "solver": "online_cem_sim_sliding",
+  "solver_seed": 7701,
+  "environment_seed": 42,
+  "dataset_rows": [
+    209214,
+    1015445,
+    1028381,
+    1529317,
+    1805169
+  ],
+  "episode_success": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "successes": 5,
+  "success_rate_percent": 100.0,
+  "num_episodes": 5,
+  "total_evals_per_solve": 9000,
+  "elapsed_seconds": 584.6480465740024,
+  "solver_metrics_file": "online_cem_sim_sliding_L016/solver_metrics.jsonl"
+}

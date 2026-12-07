@@ -50,6 +50,7 @@ class PGDSolver(torch.nn.Module):
         self.var_scale = var_scale
         self.action_noise = action_noise
         self.device = device
+        self.seed = seed
         self.torch_gen = torch.Generator(device=device).manual_seed(seed)
 
         self._configured = False
@@ -62,6 +63,13 @@ class PGDSolver(torch.nn.Module):
         self, *, action_space: gym.Space, n_envs: int, config: Any
     ) -> None:
         """Configure the solver with environment specifications."""
+        generator_device = torch.device(self.device)
+        if generator_device.type != 'meta' and (
+            self.torch_gen.device.type != generator_device.type
+        ):
+            self.torch_gen = torch.Generator(device=generator_device).manual_seed(
+                self.seed
+            )
         assert isinstance(action_space, Discrete), (
             f'Action space must be discrete, got {type(action_space)}'
         )

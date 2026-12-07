@@ -11,6 +11,7 @@ from omegaconf import OmegaConf
 
 from stable_worldmodel.wm.utils import (
     _load_config,
+    _normalize_hf_state_dict,
     _resolve,
     _resolve_folder,
     load_pretrained,
@@ -284,6 +285,28 @@ def test_load_pretrained_uses_hf_cache_without_downloading(tmp_path):
             loaded = load_pretrained(repo_id, cache_dir=tmp_path)
             mock_dl.assert_not_called()
     assert isinstance(loaded, TinyModel)
+
+
+def test_normalize_hf_state_dict_for_transformers_before_v5():
+    old_state_dict = {
+        'vit.encoder.layer.0.attention.attention.query.weight': torch.zeros(1),
+        'vit.encoder.layer.0.attention.attention.key.bias': torch.zeros(1),
+        'vit.encoder.layer.0.attention.attention.value.weight': torch.zeros(1),
+        'vit.encoder.layer.0.attention.output.dense.weight': torch.zeros(1),
+        'vit.encoder.layer.0.intermediate.dense.weight': torch.zeros(1),
+        'vit.encoder.layer.0.output.dense.weight': torch.zeros(1),
+        'vit.encoder.layer.0.layernorm_before.weight': torch.zeros(1),
+        'vit.encoder.layer.0.layernorm_after.weight': torch.zeros(1),
+    }
+
+    normalized = _normalize_hf_state_dict(old_state_dict)
+
+    assert 'vit.encoder.layers.0.attention.q_proj.weight' in normalized
+    assert 'vit.encoder.layers.0.attention.k_proj.bias' in normalized
+    assert 'vit.encoder.layers.0.attention.v_proj.weight' in normalized
+    assert 'vit.encoder.layers.0.attention.o_proj.weight' in normalized
+    assert 'vit.encoder.layers.0.mlp.fc1.weight' in normalized
+    assert 'vit.encoder.layers.0.mlp.fc2.weight' in normalized
 
 
 # ---------------------------------------------------------------------------

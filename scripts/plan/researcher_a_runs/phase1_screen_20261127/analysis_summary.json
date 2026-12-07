@@ -1,0 +1,16 @@
+{
+  "status": "screening complete",
+  "num_paired_starts": 5,
+  "environment_seed": 42,
+  "planner_seed": 7701,
+  "baseline_successes": {
+    "baseline_cem": 4,
+    "baseline_online_cem": 5,
+    "baseline_online_cem_strict": 5
+  },
+  "limits": [
+    "Five starts and one planner seed are screening only.",
+    "The target success rate or noninferiority margin was not prespecified; do not infer an A4 maximum-staleness threshold.",
+    "The solver does not record final-mean candidate cost, so that diagnostic cannot be plotted from these logs."
+  ]
+}

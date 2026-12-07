@@ -1,5 +1,7 @@
 import json
 import logging
+import re
+import urllib.error
 import urllib.request
 from pathlib import Path
 import torch
@@ -10,6 +12,33 @@ from stable_worldmodel.utils import HF_BASE_URL
 from stable_worldmodel.data import get_cache_dir, ensure_dir_exists
 
 logger = logging.getLogger(__name__)
+
+
+def _normalize_hf_state_dict(state_dict: dict[str, torch.Tensor]) -> dict[str, torch.Tensor]:
+    """Normalize Transformers <5 vision-model keys to Transformers 5 names."""
+    normalized = {}
+    projection_names = {
+        'query': 'q_proj',
+        'key': 'k_proj',
+        'value': 'v_proj',
+    }
+    for key, value in state_dict.items():
+        new_key = key
+
+        new_key = new_key.replace('encoder.encoder.layer.', 'encoder.layers.')
+        new_key = new_key.replace('encoder.layer.', 'encoder.layers.')
+
+        new_key = re.sub(
+            r'\.attention\.attention\.(query|key|value)\.',
+            lambda match: f'.attention.{projection_names[match.group(1)]}.',
+            new_key,
+        )
+        new_key = new_key.replace('.attention.output.dense.', '.attention.o_proj.')
+        new_key = new_key.replace('.intermediate.dense.', '.mlp.fc1.')
+        new_key = new_key.replace('.output.dense.', '.mlp.fc2.')
+
+        normalized[new_key] = value
+    return normalized
 
 
 def save_pretrained(
@@ -81,6 +110,7 @@ def load_pretrained(name: str, cache_dir: str = None, extra_args=None):
     ensure_dir_exists(cache_dir)
     checkpoint_path, config = _resolve(name, cache_dir)
     state_dict = torch.load(checkpoint_path, map_location='cpu')
+    state_dict = _normalize_hf_state_dict(state_dict)
 
     # assume keys with the dotted notation
     if extra_args is not None:
@@ -154,11 +184,21 @@ def _resolve_hf(repo_id: str, cache_dir: Path) -> tuple[Path, dict]:
 
     logger.info(f'Downloading {repo_id} from HuggingFace...')
     local_dir.mkdir(parents=True, exist_ok=True)
-    for filename in ('config.json', 'weights.pt'):
+    _download(
+        f'{HF_BASE_URL}/{repo_id}/resolve/main/config.json',
+        local_dir / 'config.json',
+    )
+    for filename in ('weights.pt', 'weights-per_tensor-8b.pt'):
         url = f'{HF_BASE_URL}/{repo_id}/resolve/main/{filename}'
         dest = local_dir / filename
         logger.info(f'Fetching {url}')
-        _download(url, dest)
+        try:
+            _download(url, dest)
+            break
+        except urllib.error.HTTPError:
+            if filename != 'weights-per_tensor-8b.pt':
+                continue
+            raise
 
     return _resolve_folder(local_dir)
 

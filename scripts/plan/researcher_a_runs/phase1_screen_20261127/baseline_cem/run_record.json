@@ -1,0 +1,26 @@
+{
+  "run_id": "baseline_cem",
+  "solver": "cem",
+  "solver_seed": 7701,
+  "environment_seed": 42,
+  "dataset_rows": [
+    209214,
+    1015445,
+    1028381,
+    1529317,
+    1805169
+  ],
+  "episode_success": [
+    true,
+    true,
+    false,
+    true,
+    true
+  ],
+  "successes": 4,
+  "success_rate_percent": 80.0,
+  "num_episodes": 5,
+  "total_evals_per_solve": 9000,
+  "elapsed_seconds": 40.63435138500063,
+  "solver_metrics_file": null
+}

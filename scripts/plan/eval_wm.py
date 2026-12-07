@@ -1,6 +1,7 @@
 """Script to evaluate a World Model using MPC on a dataset of episodes."""
 
 import os
+import json
 
 os.environ['MUJOCO_GL'] = 'egl'
 
@@ -69,7 +70,6 @@ def get_dataset(cfg, dataset_name):
     )
     return dataset
 
-
 @hydra.main(version_base=None, config_path='./config', config_name='pusht')
 def run(cfg: DictConfig):
     """Run evaluation of dinowm vs random policy."""
@@ -114,21 +114,21 @@ def run(cfg: DictConfig):
 
     if policy != 'random':
         model = swm.wm.utils.load_pretrained(cfg.policy)
-        model.configure_activation_quantization(
-            experiment_a=True,
-            experiment_b=True,
-            experiment_c=True,
-            bits=8,
-            scale_mode="fixed",
-        )
-        model.load_activation_calibration(
-        "lewm_w8_ABC_calibration.pt"
-    )
+    #     model.configure_activation_quantization(
+    #         experiment_a=True,
+    #         experiment_b=True,
+    #         experiment_c=True,
+    #         bits=8,
+    #         scale_mode="fixed",
+    #     )
+    #     model.load_activation_calibration(
+    #     "lewm_w8_ABC_calibration.pt"
+    # )
         if cfg.get('bf16', False):
             model = model.to(torch.bfloat16)
         model = model.to('cuda')
         model = model.eval()
-        #model.begin_activation_calibration()
+        # model.begin_activation_calibration()
         model.requires_grad_(False)
         model.interpolate_pos_encoding = True
         if cfg.get('compile', False):
@@ -265,7 +265,13 @@ def run(cfg: DictConfig):
 #     model.save_activation_calibration(
 #     "lewm_w8_ABC_calibration.pt"
 # )
-
+    with open("a2_list.json", "r", encoding="utf-8") as file:
+            a2_list = json.load(file)
+    for s in metrics['episode_successes']:
+        a2_list["episode_success"].append(bool(s))
+    with open("a2_list.json", "w", encoding="utf-8") as file:
+        json.dump(a2_list, file, indent=2)
+        
     print(metrics)
     print(f'[eval] videos saved to {results_path.resolve()}')
 

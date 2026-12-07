@@ -1,0 +1,15 @@
+{
+  "episode_success": [
+    true,
+    true,
+    false,
+    true,
+    true
+  ],
+  "env": [],
+  "staleness_mean": [],
+  "staleness_p50": [],
+  "staleness_max": [],
+  "kl_per_dimension_mean": [],
+  "kl_per_dimension_p95": []
+}

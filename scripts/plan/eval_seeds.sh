@@ -12,11 +12,12 @@ set -euo pipefail
 
 #MODEL="${1:?Usage: $0 <policy>}"
 #MODEL="lewm_pusht_reproduction/weights_epoch_10.pt"
-MODEL="quantized/lewm_relative/quantized-8b/weights-per_tensor-8b.pt"
+# MODEL="quantized/lewm_relative/quantized-8b/weights-per_tensor-8b.pt"
+MODEL="mas34/lewm_repro_quantized"
+# MODEL="quentinll/lewm-pusht"
 
 # Evaluation seeds
-SEEDS=(42 100 2026 3407 1234 4444 1 2 3 4)
-#SEEDS=(42)
+SEEDS=(42 100 2026 3407 1234)
 
 
 # Make a filesystem-safe model name for logs
@@ -42,12 +43,13 @@ for SEED in "${SEEDS[@]}"; do
 
     start=`date +%s`
 
-    python eval_wm.py \
+    python -O eval_wm.py \
         --config-name=pusht \
         policy="$MODEL" \
         seed="$SEED" \
         objective=goal_mse \
         solver=online_cem_sliding \
+        solver.window_size=64 \
         2>&1 | tee "$LOG"
 
     # python eval_wm.py \

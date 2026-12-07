@@ -78,6 +78,7 @@ class Discrete(spaces.Discrete):
             constrain_fn: Optional predicate function for rejection sampling.
             **kwargs: Additional arguments passed to gymnasium.spaces.Discrete.
         """
+        assert n > 0, f'n (counts) have to be positive, actual value: {n}'
         super().__init__(n, **kwargs)
         self._init_value = init_value
         self.constrain_fn = constrain_fn or (lambda x: True)

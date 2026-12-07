@@ -1,0 +1,26 @@
+{
+  "run_id": "baseline_online_cem",
+  "solver": "online_cem_sliding",
+  "solver_seed": 7701,
+  "environment_seed": 42,
+  "dataset_rows": [
+    209214,
+    1015445,
+    1028381,
+    1529317,
+    1805169
+  ],
+  "episode_success": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "successes": 5,
+  "success_rate_percent": 100.0,
+  "num_episodes": 5,
+  "total_evals_per_solve": 9000,
+  "elapsed_seconds": 45.21651303698309,
+  "solver_metrics_file": null
+}
